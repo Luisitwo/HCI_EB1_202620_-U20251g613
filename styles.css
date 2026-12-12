@@ -1,0 +1,763 @@
+/* ==================== PALETA 60-30-10 ==================== */
+:root {
+  /* 60% Fondo blanco humo */
+  --bg-smoke: #F4F6F8;
+  --surface-white: #FFFFFF;
+  --border-soft: #D6DEE6;
+
+  /* 30% Estructura azul marino petróleo */
+  --navy-oil: #0D2B45;
+  --navy-hover: #163E61;
+  --text-main: #102436;
+  --text-muted: #526577;
+
+  /* 10% Acentos rojo petróleo */
+  --red-oil: #C8102E;
+  --red-hover: #A50D26;
+
+  /* Verde bosque solo para confirmaciones y "Disponible" */
+  --green-forest: #1E6B3A;
+  --green-soft: #E8F5EC;
+
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(13, 43, 69, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-smoke);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding-top: 76px;
+}
+
+/* ==================== NAVEGACIÓN SUPERIOR FIJA ==================== */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--navy-oil);
+  color: #FFFFFF;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  letter-spacing: 0.3px;
+}
+
+.brand-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--red-oil);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: transparent;
+  color: #D7E3EE;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.tab-btn.active {
+  background-color: var(--red-oil);
+  border-color: var(--red-oil);
+  color: #FFFFFF;
+}
+
+/* ==================== CONTENEDORES DE VISTAS ==================== */
+.main-container {
+  padding: 20px 16px 40px;
+}
+
+.view-section {
+  display: none;
+  margin: 0 auto;
+}
+
+.view-section.active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Vistas 1 y 2 centradas tipo celular */
+.mobile-frame {
+  max-width: 460px;
+}
+
+/* Vista 3 ancha tipo pantalla de PC */
+.desktop-frame {
+  max-width: 1180px;
+}
+
+/* ==================== TARJETAS Y TIPOGRAFÍA ==================== */
+.card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-dashed {
+  border: 2px dashed var(--navy-oil);
+  background-color: #FAFBFD;
+}
+
+.card-highlight {
+  border-left: 5px solid var(--navy-oil);
+}
+
+.section-title {
+  font-size: 1.25rem;
+  color: var(--navy-oil);
+  margin-bottom: 14px;
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.card-heading {
+  font-size: 1.05rem;
+  color: var(--navy-oil);
+  margin-bottom: 10px;
+}
+
+.card-header-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-header-inline .card-heading {
+  margin-bottom: 0;
+}
+
+.badge-ia {
+  background-color: var(--navy-oil);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* ==================== BOTONES ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-red {
+  background-color: var(--red-oil);
+  color: #FFFFFF;
+}
+
+.btn-red:hover {
+  background-color: var(--red-hover);
+}
+
+.btn-navy {
+  background-color: var(--navy-oil);
+  color: #FFFFFF;
+}
+
+.btn-navy:hover {
+  background-color: var(--navy-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--navy-oil);
+  border: 2px solid var(--navy-oil);
+}
+
+.btn-outline:hover {
+  background-color: #EAF0F6;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.btn-lg {
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+.btn-xl {
+  padding: 18px 16px;
+  font-size: 1.1rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-grow {
+  flex: 1;
+}
+
+/* ==================== VISTA 1: CONDUCTOR PARTICULAR ==================== */
+.select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-oil);
+  margin-bottom: 4px;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: #FFFFFF;
+  color: var(--text-main);
+}
+
+.ai-empty-state {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.vehicle-summary {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.fuel-recommendation {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy-oil);
+  margin: 4px 0;
+}
+
+.fuel-note {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.comparison-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.comparison-box h3 {
+  font-size: 0.92rem;
+  color: var(--navy-oil);
+  margin-bottom: 8px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.comp-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.84rem;
+}
+
+.comp-price {
+  display: block;
+  color: var(--red-oil);
+  font-weight: 800;
+  margin: 3px 0;
+}
+
+.bottom-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.price-list {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+}
+
+.tips-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--navy-oil);
+}
+
+.inline-feedback {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--green-forest);
+  font-weight: 600;
+}
+
+/* ==================== VISTA 2: TRANSPORTISTA EN RUTA ==================== */
+.route-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--red-oil);
+}
+
+.switch-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-oil);
+}
+
+.switch-control input {
+  display: none;
+}
+
+.slider {
+  width: 44px;
+  height: 24px;
+  background-color: #B9C6D3;
+  border-radius: 20px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.slider::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+}
+
+.switch-control input:checked + .slider {
+  background-color: var(--navy-oil);
+}
+
+.switch-control input:checked + .slider::after {
+  transform: translateX(20px);
+}
+
+.offline-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #EAF0F6;
+  border-left: 4px solid var(--navy-oil);
+  font-size: 0.88rem;
+  color: var(--navy-oil);
+}
+
+.route-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-voice {
+  min-width: 112px;
+}
+
+.mic-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.suggestion-station {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy-oil);
+}
+
+.suggestion-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.confirm-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--green-soft);
+  color: var(--green-forest);
+  border: 1px solid var(--green-forest);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.station-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.station-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: var(--bg-smoke);
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+}
+
+.station-price {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.status-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.status-available {
+  background-color: var(--green-soft);
+  color: var(--green-forest);
+}
+
+.status-low {
+  background-color: #FDECEF;
+  color: var(--red-oil);
+}
+
+/* ==================== VISTA 3: EMPRESAS Y LOGÍSTICA ==================== */
+.corp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.corp-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.corp-link {
+  background: none;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.corp-link.active,
+.corp-link:hover {
+  color: var(--navy-oil);
+  border-bottom: 2px solid var(--red-oil);
+}
+
+.divider {
+  color: var(--border-soft);
+}
+
+.privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-smoke);
+  color: var(--navy-oil);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.lock-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.privacy-notice {
+  background-color: #EAF0F6;
+  border-left: 4px solid var(--navy-oil);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.corp-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.orders-table th {
+  text-align: left;
+  padding: 12px 10px;
+  background-color: var(--navy-oil);
+  color: #FFFFFF;
+}
+
+.orders-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.badge-urgent {
+  background-color: var(--red-oil);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge-transit {
+  background-color: #E3ECF5;
+  color: var(--navy-oil);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  min-width: 100px;
+  height: 10px;
+  background-color: #DCE4EC;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.fill-urgent {
+  background-color: var(--red-oil);
+}
+
+.fill-navy {
+  background-color: var(--navy-oil);
+}
+
+.alert-stock {
+  background-color: #FDECEF;
+  border-left: 4px solid var(--red-oil);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.alert-title {
+  font-weight: 800;
+  color: var(--red-oil);
+}
+
+.alert-desc {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.alert-ignored {
+  background-color: var(--bg-smoke);
+  border: 1px dashed var(--border-soft);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--navy-oil);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.checklist-box h3 {
+  font-size: 0.95rem;
+  color: var(--navy-oil);
+  margin-bottom: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 0.94rem;
+}
+
+.check-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--navy-oil);
+}
+
+.error-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #FDECEF;
+  color: var(--red-oil);
+  border: 1px solid var(--red-oil);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 860px) {
+  body {
+    padding-top: 112px;
+  }
+
+  .corp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .bottom-two-col,
+  .comparison-grid,
+  .select-row {
+    grid-template-columns: 1fr;
+  }
+
+  .route-actions {
+    flex-direction: column;
+  }
+}

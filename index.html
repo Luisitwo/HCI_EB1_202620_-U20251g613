@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETROPERÚ Conecta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navegación superior fija (30% Azul Marino Petróleo) -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 2C9.2 6.2 6 9.5 6 13.8A6 6 0 0 0 12 19.8A6 6 0 0 0 18 13.8C18 9.5 14.8 6.2 12 2ZM12 17.8A4 4 0 0 1 8 13.8C8 11.4 9.9 8.8 12 5.7C14.1 8.8 16 11.4 16 13.8A4 4 0 0 1 12 17.8Z"/>
+        </svg>
+        <span class="brand-name">PETROPERÚ <strong>Conecta</strong></span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Vistas principales">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-view="vista-1">
+          1. Conductor Particular
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="vista-2">
+          2. Transportista en Ruta
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="vista-3">
+          3. Empresas y Logística
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== VISTA 1: CONDUCTOR PARTICULAR ==================== -->
+    <section id="vista-1" class="view-section mobile-frame active" role="tabpanel">
+      <!-- Tarjeta superior: Consulta de combustible -->
+      <article class="card">
+        <h1 class="section-title">¿Qué combustible usa tu auto?</h1>
+        <form id="fuel-form" class="fuel-form">
+          <div class="select-row">
+            <div class="form-group">
+              <label for="car-brand">Marca</label>
+              <select id="car-brand" required>
+                <option value="">Elegir marca</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Hyundai">Hyundai</option>
+                <option value="Kia">Kia</option>
+                <option value="Nissan">Nissan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="car-model">Modelo</label>
+              <select id="car-model" required disabled>
+                <option value="">Elegir modelo</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-red btn-block">Consultar</button>
+        </form>
+      </article>
+
+      <!-- Tarjeta intermedia: Asistente IA con borde punteado -->
+      <article class="card card-dashed" id="ai-fuel-card">
+        <div class="card-header-inline">
+          <span class="badge-ia">IA</span>
+          <h2 class="card-heading">Asistente IA: Recomendación</h2>
+        </div>
+
+        <div id="ai-fuel-empty" class="ai-empty-state">
+          <p>Selecciona tu marca y modelo arriba y presiona <strong>Consultar</strong> para ver el octanaje recomendado.</p>
+        </div>
+
+        <div id="ai-fuel-result" class="ai-result hidden">
+          <p class="vehicle-summary" id="vehicle-summary"></p>
+          <p class="fuel-recommendation" id="fuel-recommendation"></p>
+          <p class="fuel-note" id="fuel-note"></p>
+
+          <div class="btn-row">
+            <button type="button" id="btn-edit-car" class="btn btn-outline">Editar datos</button>
+            <button type="button" id="btn-compare-fuel" class="btn btn-navy">Ver otras opciones</button>
+          </div>
+
+          <!-- Comparativa Regular vs Premium -->
+          <div id="fuel-comparison" class="comparison-box hidden">
+            <h3>Comparativa Oficial</h3>
+            <div class="comparison-grid">
+              <div class="comp-item">
+                <strong>Gasohol Regular</strong>
+                <span class="comp-price">S/ 16.20 / gal</span>
+                <p>Ideal para motores estándar de uso urbano diario.</p>
+              </div>
+              <div class="comp-item">
+                <strong>Gasohol Premium</strong>
+                <span class="comp-price">S/ 18.50 / gal</span>
+                <p>Mayor octanaje, protege inyectores y mejora respuesta en carretera.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cajas inferiores lado a lado -->
+      <div class="bottom-two-col">
+        <article class="card">
+          <h2 class="card-heading">Precios oficiales hoy</h2>
+          <ul class="price-list">
+            <li>
+              <span>Premium</span>
+              <strong>S/ 18.50</strong>
+            </li>
+            <li>
+              <span>Regular</span>
+              <strong>S/ 16.20</strong>
+            </li>
+          </ul>
+          <button type="button" id="btn-view-stations" class="btn btn-navy btn-block btn-sm">
+            Ver estaciones
+          </button>
+          <p id="stations-feedback" class="inline-feedback hidden"></p>
+        </article>
+
+        <article class="card">
+          <h2 class="card-heading">Tips Eco y Seguridad</h2>
+          <ul class="tips-list">
+            <li>Mantén tus llantas con la presión correcta.</li>
+            <li>Acelera suave para ahorrar hasta 15% de combustible.</li>
+            <li>Apaga el motor y el celular al recargar.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: TRANSPORTISTA EN RUTA ==================== -->
+    <section id="vista-2" class="view-section mobile-frame" role="tabpanel">
+      <!-- Encabezado Ruta en vivo + Switch Offline -->
+      <article class="card route-header-card">
+        <div class="route-top-row">
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <h1 class="section-title no-margin">Ruta en vivo</h1>
+          </div>
+
+          <label class="switch-control" for="offline-toggle">
+            <span class="switch-label">Modo sin internet</span>
+            <input type="checkbox" id="offline-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="offline-banner" class="offline-banner hidden" role="status">
+          <strong>Modo offline activo:</strong> Mostrando últimos precios y estaciones guardadas en caché local.
+        </div>
+      </article>
+
+      <!-- Botones grandes de búsqueda y voz -->
+      <div class="route-actions">
+        <button type="button" id="btn-search-route" class="btn btn-red btn-xl flex-grow">
+          Buscar en mi ruta
+        </button>
+        <button type="button" id="btn-voice" class="btn btn-navy btn-xl btn-voice" aria-label="Buscar por voz">
+          <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+          </svg>
+          <span id="voice-label">Voz</span>
+        </button>
+      </div>
+
+      <!-- Tarjeta Sugerencia IA de Parada -->
+      <article class="card card-highlight">
+        <div class="card-header-inline">
+          <span class="badge-ia">IA</span>
+          <h2 class="card-heading">Sugerencia IA de Parada</h2>
+        </div>
+
+        <div class="suggestion-box">
+          <p class="suggestion-station" id="suggestion-station">Grifo Km 45 - Diésel OK - S/ 15.20</p>
+          <p class="suggestion-meta" id="suggestion-meta">A 12 min de tu ubicación actual • Estacionamiento para carga pesada</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-accept-stop" class="btn btn-navy btn-lg flex-1">Aceptar</button>
+          <button type="button" id="btn-next-stop" class="btn btn-outline btn-lg flex-1">Otra estación</button>
+        </div>
+
+        <div id="stop-confirmation" class="confirm-banner hidden" role="status"></div>
+      </article>
+
+      <!-- Lista de estaciones cercanas en ruta -->
+      <article class="card">
+        <h2 class="card-heading">Estaciones cercanas en ruta</h2>
+        <ul class="station-list">
+          <li class="station-item">
+            <div>
+              <strong>Grifo Km 52</strong>
+              <span class="station-price">Diésel: S/ 15.35</span>
+            </div>
+            <span class="status-pill status-available">Disponible</span>
+          </li>
+          <li class="station-item">
+            <div>
+              <strong>Grifo Km 60</strong>
+              <span class="station-price">Diésel: S/ 15.10</span>
+            </div>
+            <span class="status-pill status-low">Poco stock</span>
+          </li>
+          <li class="station-item">
+            <div>
+              <strong>Grifo Km 38</strong>
+              <span class="station-price">Diésel: S/ 15.40</span>
+            </div>
+            <span class="status-pill status-available">Disponible</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ==================== VISTA 3: EMPRESAS Y LOGÍSTICA ==================== -->
+    <section id="vista-3" class="view-section desktop-frame" role="tabpanel">
+      <!-- Submenú superior + Datos seguros -->
+      <div class="corp-topbar card">
+        <nav class="corp-menu" aria-label="Menú corporativo">
+          <button type="button" class="corp-link active" data-corp="pedidos">Pedidos</button>
+          <span class="divider">|</span>
+          <button type="button" class="corp-link" data-corp="nueva-compra">Nueva Compra</button>
+          <span class="divider">|</span>
+          <button type="button" class="corp-link" data-corp="documentos">Documentos</button>
+        </nav>
+
+        <button type="button" id="btn-privacy" class="privacy-btn">
+          <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3H9z"/>
+          </svg>
+          <span>Datos seguros</span>
+        </button>
+      </div>
+
+      <div id="privacy-notice" class="privacy-notice hidden" role="status">
+        <strong>Privacidad y Cifrado:</strong> Tus pedidos, RUC y guías de remisión están protegidos bajo cifrado TLS y normativa de protección de datos de PETROPERÚ.
+      </div>
+
+      <!-- Layout de 2 columnas (Izquierda más ancha, Derecha panel IA) -->
+      <div class="corp-grid">
+        <!-- Columna izquierda: Estado de Pedidos -->
+        <article class="card">
+          <h1 class="section-title">Estado de Pedidos</h1>
+          <div class="table-responsive">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Volumen</th>
+                  <th>Entrega</th>
+                  <th>Estado</th>
+                  <th>Progreso</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr>
+                  <td><strong>#067</strong></td>
+                  <td>120.00 gal</td>
+                  <td>14/12</td>
+                  <td><span class="badge-urgent">Urgente</span></td>
+                  <td>
+                    <div class="progress-track" aria-label="Progreso 85%">
+                      <div class="progress-fill fill-urgent" style="width: 85%;"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#068</strong></td>
+                  <td>147.00 gal</td>
+                  <td>15/12</td>
+                  <td><span class="badge-transit">En camino</span></td>
+                  <td>
+                    <div class="progress-track" aria-label="Progreso 60%">
+                      <div class="progress-fill fill-navy" style="width: 60%;"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#069</strong></td>
+                  <td>167.00 gal</td>
+                  <td>16/12</td>
+                  <td><span class="badge-transit">En camino</span></td>
+                  <td>
+                    <div class="progress-track" aria-label="Progreso 35%">
+                      <div class="progress-fill fill-navy" style="width: 35%;"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Columna derecha: Asistente IA Logístico -->
+        <aside class="card ai-logistics-panel">
+          <div class="card-header-inline">
+            <span class="badge-ia">IA</span>
+            <h2 class="card-heading">Asistente IA Logístico</h2>
+          </div>
+
+          <!-- Alerta de stock bajo -->
+          <div id="stock-alert-box" class="alert-stock">
+            <p class="alert-title">Alerta: Stock bajo en 3 días</p>
+            <p class="alert-desc">Se recomienda programar reposición inmediata para evitar paradas operativas.</p>
+          </div>
+
+          <div id="alert-ignored-box" class="alert-ignored hidden">
+            <span>Alerta de stock ocultada temporalmente.</span>
+            <button type="button" id="btn-restore-alert" class="link-btn">Volver a mostrar</button>
+          </div>
+
+          <!-- Checklist de 4 documentos -->
+          <div class="checklist-box">
+            <h3>Validación de documentos</h3>
+            <label class="check-item">
+              <input type="checkbox" class="doc-check" value="RUC" checked>
+              <span>RUC vigente</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-check" value="Orden de Compra" checked>
+              <span>Orden de Compra</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-check" value="Guía de Remisión">
+              <span>Guía de Remisión</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="doc-check" value="Declaración de entrega">
+              <span>Declaración de entrega</span>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-review-order" class="btn btn-red flex-1">Revisar y Editar</button>
+            <button type="button" id="btn-ignore-alert" class="btn btn-outline">Ignorar</button>
+          </div>
+
+          <div id="logistics-feedback" class="hidden" role="status"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
